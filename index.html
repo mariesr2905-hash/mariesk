@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to My Website!!!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#000000;
+  --bg2:#1a1a1a;
+  --card:#111111;
+  --accent:#e10600;
+  --soft:#1f1f1f;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTAINER */
+.container{
+  width:95%;
+  min-height:92vh;
+  background:var(--soft);
+  border-radius:30px;
+  padding:40px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,0.8);
+}
+
+/* HEADER */
+.header{
+  width:60%;
+}
+.header h1{
+  font-size:44px;
+  color:#ffffff;
+}
+.header p{
+  color:#bbbbbb;
+  margin-top:6px;
+}
+
+/* PHOTO */
+.photo{
+  position:absolute;
+  top:40px;
+  right:50px;
+  width:260px;
+  height:360px;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 35px 60px rgba(225,6,0,0.35);
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* HOME SECTIONS */
+.section{
+  width:65%;
+  background:linear-gradient(145deg,#0d0d0d,#1a1a1a);
+  padding:30px;
+  border-radius:26px;
+  margin-top:35px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.7);
+  cursor:pointer;
+  animation:slideUp 0.8s ease forwards;
+  opacity:0;
+}
+
+.section:nth-child(2){animation-delay:0.2s}
+.section:nth-child(3){animation-delay:0.4s}
+.section:nth-child(4){animation-delay:0.6s}
+.section:nth-child(5){animation-delay:0.8s}
+
+.section h2{
+  color:var(--accent);
+}
+
+.section p{
+  color:#cccccc;
+}
+
+@keyframes slideUp{
+  from{transform:translateY(60px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* PAGES */
+.page{
+  display:none;
+  animation:fadePage 0.6s ease;
+}
+
+@keyframes fadePage{
+  from{opacity:0;transform:translateX(40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.page h2{
+  text-align:center;
+  font-size:32px;
+  color:var(--accent);
+  margin-bottom:25px;
+}
+
+.card{
+  width:70%;
+  margin:auto;
+  background:linear-gradient(145deg,#0b0b0b,#1b1b1b);
+  padding:35px;
+  border-radius:28px;
+  box-shadow:0 30px 55px rgba(0,0,0,0.8);
+}
+
+/* INFO */
+.row{
+  display:flex;
+  margin-bottom:14px;
+  font-size:18px;
+  color:#eeeeee;
+}
+.row span{
+  width:40%;
+  font-weight:600;
+  color:#ff4d4d;
+}
+
+/* LIST */
+ul{padding-left:22px;}
+li{
+  margin-bottom:10px;
+  font-size:18px;
+  color:#eeeeee;
+}
+
+/* BACK */
+.back{
+  text-align:center;
+  margin-top:30px;
+  color:var(--accent);
+  font-weight:600;
+  cursor:pointer;
+}
+.back:hover{
+  letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+  <div class="header">
+    <h1>My Website</h1>
+    <p>Iam Marieswari K</p>
+  </div>
+
+  <div class="photo">
+    <img src="maries.png">
+  </div>
+
+  <div class="section" onclick="openPage('personal')">
+    <h2>Personal Information</h2>
+    <p>Click to view details</p>
+  </div>
+
+  <div class="section" onclick="openPage('education')">
+    <h2>Education</h2>
+    <p>Click to view academic details</p>
+  </div>
+
+  <div class="section" onclick="openPage('skills')">
+    <h2>Skills</h2>
+    <p>Click to view skill set</p>
+  </div>
+
+  <div class="section" onclick="openPage('interest')">
+    <h2>Area of Interest</h2>
+    <p>Click to view interests</p>
+  </div>
+</div>
+
+<!-- PERSONAL -->
+<div class="page" id="personal">
+  <h2>Personal Information</h2>
+  <div class="card">
+    <div class="row"><span>Name</span>Marieswari K</div>
+    <div class="row"><span>Father</span>Karuppasamy G</div>
+    <div class="row"><span>Mother</span>Murugalakshmi K</div>
+    <div class="row"><span>Email</span>mariesr2905@gmail.com</div>
+    <div class="row"><span>Phone</span>9087554550</div>
+    <div class="Go to Home Page" onclick="goHome()">← Go to Home Page</div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="page" id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <div class="row"><span>10th</span>65% – Girls Higher Secondary School</div>
+    <div class="row"><span>12th</span>71% – Girls Higher Secondary School</div>
+    <div class="row"><span>Semester 1</span>62% at G.Venkataswamy Naidu College</div>
+    <div class="row"><span>Semester 2</span>75% at G.Venkataswamy Naidu COllege</div>
+    <div class="row"><span>Semester 3</span>73% at G.Venkataswamy Naidu College</div>
+    <div class="Go to Home Page" onclick="goHome()">← GO to Home Page</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="skills">
+  <h2>Skills</h2>
+  <div class="card">
+    <ul>
+      <li>Python</li>
+      <li>HTML</li>
+      <li>Java</li>
+      <li>C++</li>
+    </ul>
+    <div class="Go to Home Page" onclick="goHome()">← GO to Home Page</div>
+  </div>
+</div>
+
+<!-- INTEREST -->
+<div class="page" id="interest">
+  <h2>Area of Interest</h2>
+  <div class="card">
+    <ul>
+      <li>Web Designing</li>
+      <li>Mandala Works</li>
+      <li>Aari Works</li>
+      <li>video Games</li>
+    </ul>
+    <div class="Go to Home Page" onclick="goHome()">← GO to Home Page</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function openPage(id){
+  document.getElementById("home").style.display="none";
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+function goHome(){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById("home").style.display="block";
+}
+</script>
+
+</body>
+</html>
